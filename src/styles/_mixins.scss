@@ -1,0 +1,15 @@
+// src/styles/_mixins.scss
+@use "sass:map";
+@use "variables" as *;
+
+// Mixin generujący media queries
+@mixin respond-to($breakpoint) {
+    @if map.has-key($breakpoints, $breakpoint) {
+        @media (max-width: map.get($breakpoints, $breakpoint)) {
+            @content;
+        }
+    } @else {
+        @warn "Niestety, nie ma takiego breakpointu: `#{$breakpoint}`.";
+    }
+}
+

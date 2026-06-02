@@ -1,0 +1,89 @@
+---
+import TextContent from './_sub/TextContent.astro';
+
+import { useTranslations } from '../i18n/utils';
+import { Image } from 'astro:assets';
+
+const lang = (Astro.currentLocale as 'pl' | 'en') || 'pl';
+const t = useTranslations(lang);
+
+const { titleKey, descKey, captionKey, imageSrc, reverse = false, class: className } = Astro.props;
+---
+
+<section class:list={["flex", className, { "reverse-layout": reverse }]}>
+    
+    <TextContent 
+        captionKey={captionKey} 
+        titleKey={titleKey} 
+        descKey={descKey} 
+        t={t}
+    />
+
+    <div class="split-img-wrapper">
+        <Image 
+            src={imageSrc} 
+            alt={t(titleKey)} 
+            width={1016} 
+            format="webp" 
+            quality={80} 
+        />
+    </div>
+</section>
+
+<style lang="scss">
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.flex {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+
+    @include respond-to("desktop-small") {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+
+
+    // Logika marginesów w zależności od układu
+    :global(.flex:not(.reverse-layout) .text-content) {
+        margin-right: 72px;
+        
+        @include respond-to("desktop-small") { margin-right: 0; margin-bottom: 32px; }
+    }
+
+    :global(.flex.reverse-layout .text-content) {
+        margin-left: 72px;
+
+        @include respond-to("desktop-small") { margin-left: 0; margin-bottom: 32px; }
+    }
+
+
+.reverse-layout { 
+    direction: rtl; 
+    & > * { direction: ltr; }
+}
+
+.split-img-wrapper {
+    flex: 1;
+    min-width: 0;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 600px;
+        object-fit: cover;
+
+        @include respond-to("desktop-small") {
+            height: auto; 
+            aspect-ratio: 2.2 / 1; 
+        }
+
+        @include respond-to("tablet") {
+            aspect-ratio: 2 / 1; 
+        }
+    }
+}
+</style>

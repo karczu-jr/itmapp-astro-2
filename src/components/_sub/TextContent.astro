@@ -1,0 +1,29 @@
+---
+// SplitContent.astro
+const { captionKey, titleKey, descKey, t } = Astro.props;
+---
+
+<div class="text-content">
+    {captionKey && <span class="caption">{t(captionKey)}</span>}
+    <h2>{t(titleKey)}</h2>
+    <p>{t(descKey)}</p>
+    <slot />
+</div>
+
+<style lang="scss">
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.text-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+
+    @include respond-to("desktop-small") {
+        margin: 0 auto;
+    }
+}
+
+</style> 
+

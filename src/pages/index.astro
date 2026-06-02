@@ -1,17 +1,59 @@
 ---
+import Layout from "../layouts/Layout.astro"
+import Hero from "../components/Hero.astro"
+import SplitSection from "../components/SplitSection.astro"
 
+import aboutImg from '../assets/images/aboutImg.jpg';
+import teamImg from '../assets/images/teamImg.jpg';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+	title="Itmapp | Nowoczesne rozwiązania dla logistyki magazynowej"
+	description="">
+	<Hero />
+	<main>
+		<section class="about">
+			<SplitSection 
+			captionKey="about.caption"
+			titleKey="about.title"
+			descKey="about.desc"
+			imageSrc={aboutImg}
+			reverse={true}
+			class="padding-top max-height"
+			/>
+			<SplitSection
+			titleKey="who.title"
+			descKey="who.desc"
+			imageSrc={teamImg}
+			reverse={false}
+			class="max-height"
+
+			/>
+		</section>
+		
+	</main>
+</Layout>
+
+<style lang="scss">
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+	.about {
+		display: flex;
+		flex-direction: column;
+		gap: 80px;
+
+		padding-top: 120px;
+		margin-top: -72px;
+		background-color: var(--background-secondary);
+
+		@include respond-to("tablet") { 
+			margin-top: 0;
+			padding-top: 0; 
+		}
+
+		.about-first-padding {
+			padding-top: 72px;
+		}
+	}
+</style>

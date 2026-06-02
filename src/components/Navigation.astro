@@ -1,0 +1,311 @@
+---
+// src/components/Navigation.astro
+import { useTranslations } from '../i18n/utils';
+
+// Sprawdzamy aktualny język (pl lub en) ze struktury Astro i pobieramy słownik
+const lang = (Astro.currentLocale as 'pl' | 'en') || 'pl';
+const t = useTranslations(lang);
+
+// Generujemy linki z odpowiednim prefiksem językowym (dla EN dodajemy /en)
+const prefix = lang === 'en' ? '/en' : '';
+
+const navLinks = [
+    { label: t('nav.home'), href: `${prefix}/` },
+    { label: t('nav.about'), href: `${prefix}/about` },
+    { label: t('nav.offer'), href: `${prefix}/offer` },
+    { label: t('nav.contact'), href: `${prefix}/contact` }
+];
+---
+
+<div class="site-header">
+    <div class="nav-bar container" aria-label="Nawigacja">
+        
+        <a class="nav-bar__logo" href={lang === 'en' ? '/en/' : '/'}>
+            <img src="/img/itmapp.svg" alt="itmapp">
+        </a>
+        
+        <nav class="nav-bar__desktop">
+            <ul class="nav-bar__list">
+                {navLinks.map(link => (
+                    <li><a href={link.href} class="nav-bar__link">{link.label}</a></li>
+                ))}
+                <li>
+                    <a class="nav-bar__link nav-bar__link--lang" href={t('nav.langUrl')}>
+                        <svg class="arrow-lang" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4.89727 3.30001L14.3598 12.7625L14.3598 4.35977L16.6348 4.35977L16.6348 16.6348L4.35977 16.6348L4.35977 14.3598L12.7625 14.3598L3.30002 4.89726L4.89727 3.30001Z" fill="currentColor"/>
+                        </svg>
+                        {t('nav.lang')}
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <button class="nav-bar__hamburger" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav-bar__mobile">
+            <ul class="nav-bar__mobile-list">
+                {navLinks.map(link => (
+                    <li><a href={link.href} class="nav-bar__mobile-link">{link.label}</a></li>
+                ))}
+                <li>
+                    <a class="nav-bar__mobile-link nav-bar__mobile-link--lang" href={t('nav.langUrl')}>
+                        <svg class="arrow-lang" width="24" height="24" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4.89727 3.30001L14.3598 12.7625L14.3598 4.35977L16.6348 4.35977L16.6348 16.6348L4.35977 16.6348L4.35977 14.3598L12.7625 14.3598L3.30002 4.89726L4.89727 3.30001Z" fill="currentColor"/>
+                        </svg>
+                        {t('nav.lang')}
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<style lang="scss">
+    /* ==========================================================================
+       1. HEADER & EFEKT LIQUID GLASS
+       ========================================================================== */
+    .site-header {
+        position: fixed; 
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 999; 
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &.is-hidden {
+            transform: translateY(-100%);
+        }
+        
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 140%; 
+            /* Jasny szroniony gradient bazujący na Twoim jasnym tle */
+            background: linear-gradient(to bottom, rgba(248, 248, 248, 0.95) 0%, rgba(248, 248, 248, 0) 100%);
+            backdrop-filter: blur(12px); 
+            -webkit-backdrop-filter: blur(12px);
+            mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+            z-index: -1; 
+            pointer-events: none; 
+        }
+    }
+
+    /* ==========================================================================
+       2. LAYOUT GŁÓWNY NAWIGACJI
+       ========================================================================== */
+    .nav-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 32px; 
+        padding-bottom: 32px; 
+
+        &__logo img {
+            display: block;
+            height: 28px;
+            width: auto;
+            margin-left: 2px;
+        }
+
+        /* ==========================================================================
+           3. DESKTOP NAV
+           ========================================================================== */
+        &__desktop {
+            display: none; 
+
+            @media (min-width: 992px) {
+                display: block; 
+            }
+        }
+
+        &__list {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin: 0; 
+            padding: 0; 
+        }
+
+        &__link {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--heading-color); 
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            &:hover {
+                color: var(--itamaweb-color); 
+            }
+
+            &--lang {
+                color: var(--itamaweb-color); // Domyślny czerwony kolor z Twojego HTML
+                
+                &:hover {
+                    opacity: 0.8;
+                }
+            }
+        }
+
+        /* ==========================================================================
+           4. MOBILE HAMBURGER
+           ========================================================================== */
+        &__hamburger {
+            display: flex; 
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 110; 
+
+            span {
+                display: block;
+                width: 32px;
+                height: 2px;
+                background: var(--heading-color); 
+                transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+                transform-origin: center;
+            }
+
+            &.active {
+                span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+                span:nth-child(2) { opacity: 0; transform: translateX(-10px); }
+                span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+            }
+
+            @media (min-width: 992px) {
+                display: none; 
+            }
+        }
+
+        /* ==========================================================================
+           5. MOBILE NAV
+           ========================================================================== */
+        &__mobile {
+            display: flex; 
+            position: fixed;
+            inset: 0;
+            height: 100vh;
+            width: 100%;
+            background: rgba(248, 248, 248, 0.98); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transform: translateX(100%);
+            transition: transform 0.5s ease-in-out;
+
+            &.active {
+                transform: translateX(0);
+            }
+
+            &-list {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 2rem;
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            &-link {
+                font-size: 2rem;
+                font-weight: 700;
+                color: var(--heading-color);
+                text-decoration: none;
+                transition: color 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                
+                &:hover {
+                    color: var(--itamaweb-color);
+                }
+
+                &--lang {
+                    color: var(--itamaweb-color);
+                }
+            }
+
+            @media (min-width: 992px) {
+                display: none; 
+            }
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const header = document.querySelector('.site-header');
+        const hamburger = document.querySelector('.nav-bar__hamburger');
+        const mobileNav = document.querySelector('.nav-bar__mobile');
+        const mobileLinks = document.querySelectorAll('.nav-bar__mobile-link');
+        let lastScroll = 0;
+
+        // --- 1. Obsługa Menu Mobilnego ---
+        if (hamburger && mobileNav) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                mobileNav.classList.toggle('active');
+                
+                // Blokowanie scrollowania pod spodem gdy menu jest otwarte
+                if (mobileNav.classList.contains('active')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Zamknięcie po kliknięciu w link
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    mobileNav.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+        }
+
+        // --- 2. Obsługa chowania nawigacji przy Scrollu ---
+        if (header && hamburger) {
+            window.addEventListener('scroll', () => {
+                // Na mobile nie chowamy nawigacji, żeby hamburger zawsze był pod ręką
+                const isMobile = window.getComputedStyle(hamburger).display !== 'none';
+                if (isMobile) {
+                    header.classList.remove('is-hidden');
+                    return;
+                }
+
+                const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+                // Zawsze pokazuj, gdy jesteśmy na samej górze
+                if (currentScroll <= 80) {
+                    header.classList.remove('is-hidden');
+                    return;
+                }
+
+                // Chowaj przewijając w dół, pokazuj przewijając do góry
+                if (currentScroll > lastScroll) {
+                    header.classList.add('is-hidden');
+                } else {
+                    header.classList.remove('is-hidden');
+                }
+                lastScroll = currentScroll;
+            });
+        }
+    });
+</script>

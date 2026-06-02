@@ -1,0 +1,20 @@
+// Słownik breakpointów RWD na podstawie Twoich wartości z CSS
+$breakpoints: (
+    "mobile-small": 430px,
+    "mobile": 528px,
+    "tablet-small": 724px,
+    "tablet": 768px,
+    "tablet-large": 992px,
+    "desktop-small": 1080px,
+    "desktop-medium": 1200px,
+    "desktop": 1280px
+);
+
+// Marginesy boczne
+$gutter-mobile: 16px;
+$gutter-tablet: 24px;
+$gutter-desktop: 32px;
+$gutter-large-desktop: 40px;
+$gutter-full-hd-desktop:80px;
+
+$max-width-container: 1440px;

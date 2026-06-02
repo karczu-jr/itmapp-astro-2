@@ -1,0 +1,57 @@
+---
+// src/components/Board.astro
+
+interface Props {
+    squares: string[];     // Tablica układu kwadratów, np. ['red', 'white', 'invisible']
+    columns?: number;      // Opcjonalnie: liczba kolumn (domyślnie 4)
+    class?: string;        // Pozwala na przekazywanie klas pozycjonujących z innych komponentów
+}
+
+// Pobieramy propsy i wyciągamy "class" jako "className", a resztę (np. data-aos) jako "...rest"
+const { squares, columns = 4, class: className, ...rest } = Astro.props;
+---
+
+<div 
+    class:list={["decorative-board", className]} 
+    style={`--board-cols: ${columns};`} 
+    {...rest}
+>
+    {squares.map(color => (
+        <div class:list={["decorative-board__square", color]}></div>
+    ))}
+</div>
+
+<style lang="scss">
+    @use "../../styles/variables" as *;
+    @use "../../styles/mixins" as *;
+
+    .decorative-board {
+        display: grid;
+        // Liczba kolumn sterowana jest dynamicznie za pomocą zmiennej CSS z poziomu HTML
+        grid-template-columns: repeat(var(--board-cols), 1fr);
+        grid-row-gap: 0px;
+        grid-column-gap: 0px;
+        width: fit-content;
+
+        &__square {
+            width: 36px;
+            height: 36px;
+            transition: background-color 0.3s ease;
+
+            @include respond-to("desktop-small") { 
+                width: 32px; 
+                height: 32px; 
+            }
+            @include respond-to("tablet") { 
+                width: 24px; 
+                height: 24px; 
+            }
+
+            // Mapowanie Twoich klas kolorystycznych ze zmiennych globalnych
+            &.red { background-color: var(--itamaweb-color); }
+            &.pink { background-color: var(--background-secondary); }
+            &.white { background-color: var(--white); }
+            &.invisible { opacity: 0; pointer-events: none; }
+        }
+    }
+</style>

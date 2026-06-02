@@ -1,0 +1,52 @@
+---
+interface Props {
+    linkHref?: string; 
+    text?: string;
+    class?: string;
+}
+
+const { linkHref, text, class: className, ...rest } = Astro.props;
+---
+
+{linkHref && text && (
+    <a class="link-chevron" href={linkHref} class:list={["arrow-link", className]} {...rest}>
+        {text}
+        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="m560-240-56-58 142-142H160v-80h486L504-662l56-58 240 240-240 240Z"/></svg>
+    </a>
+)}
+
+
+<style lang="scss">
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.link-chevron {
+    position: absolute;
+    right: 30px;
+    bottom: 24px;
+
+
+    font-size: 1.125rem;
+    font-weight: 700;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease-in-out
+}
+
+.link-chevron:hover {
+    right: 24px;
+    gap: 14px;
+}
+
+.link-chevron svg {
+    display: block;
+}
+
+.link-chevron svg path {
+    fill: var(--itamaweb-color);
+} 
+
+</style>

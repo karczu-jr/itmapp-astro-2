@@ -1,0 +1,147 @@
+@use "mixins" as *;
+@use "variables" as *;
+
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    // NAV MARGIN
+    --nav-height: 136px; 
+
+    @include respond-to("desktop") {
+        --nav-height: 100px; 
+    }
+    
+    @include respond-to("tablet") {
+        --nav-height: 80px; 
+    }
+
+    // COLORS
+    --itamaweb-color: #FF4438;
+    --white: #fff;
+    --heading-color: #2a2a2a;
+    --link-color: #2a2a2a;
+    --font-color: #4a4a4a;
+    --body-font-color: #6d6d6d;
+    --border-color: #00000030;
+    --input-border-color: #707070;
+    --background: #f8f8f8;
+    --background-secondary: #FFEEEC;
+
+    --content-max: 1440px;
+    --content-padding: 80px;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+
+    /* Fonts */
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 150%;
+    color: var(--font-color);
+
+    /* Background */
+    background-color: var(--background);
+   
+    text-align: left;
+}
+
+/* FONTS */
+
+h1 {
+    font-size: 5.5rem;
+    font-weight: 800;
+    line-height: 110%;
+    text-align: left;
+
+    margin-bottom: 160px;
+
+    position: relative;
+
+    max-width: 1400px;
+    z-index: 2;
+}
+
+h1 span {
+    font-weight: 200;
+    color: var(--heading-color);
+
+}
+
+h1, h2, h3, h4 {
+    color: var(--heading-color);
+}
+
+h2, h3, h4 {
+    line-height: 125%;
+}
+
+h2 {
+    font-size: 3rem;
+    font-weight: 700;
+
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+
+    margin-bottom: 24px;
+}
+
+h3 {
+    font-size: 1.875rem;
+    font-weight: 600;
+}
+
+h4 {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.caption {
+    font-weight: 700;
+    color: var(--itamaweb-color);
+    margin-bottom: 24px;
+}
+
+/* PARAGRAPH */
+
+p, .button, label {
+    font-size: 1.125rem;
+    font-weight: 300;
+    line-height: 170%;
+}
+
+p {
+    color: var(--body-font-color);
+}
+
+
+
+/* LOADING */
+
+body {
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+body.loaded {
+    opacity: 1;
+}
+
+body.fade-out {
+    opacity: 0;
+}
